@@ -33,6 +33,10 @@ tofu -chdir=examples/basic output -raw resource_name
 
 Approve the apply when prompted. The output has the form `checkout-api-staging-xxxxxx`, with a new six-character suffix on the first apply. The example creates no cloud resources and keeps its state locally. To remove the generated value from that state, run `tofu -chdir=examples/basic destroy` and approve the prompt.
 
+## Maximum name length
+
+Set `max_name_length` for a target with a fixed limit. For example, use `max_name_length = 63` when generating a Kubernetes Service name. The limit covers the project, environment, separators, and six-character suffix. OpenTofu reports how much to shorten the project slug during planning if the name would exceed the limit. Omit the option to keep the default behavior.
+
 ## GitHub Actions
 
 CI checks formatting, validates the module and its example, and runs the mock tests on pull requests and pushes to `main`. You can also run it from **Actions → OpenTofu CI → Run workflow** once the workflow is on your default branch. Public repositories can run this workflow for free on standard GitHub-hosted runners.

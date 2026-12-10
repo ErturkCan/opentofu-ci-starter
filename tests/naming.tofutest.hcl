@@ -42,3 +42,41 @@ run "rejects_invalid_project" {
 
   expect_failures = [var.project]
 }
+
+run "accepts_name_at_configured_limit" {
+  command = apply
+
+  variables {
+    project         = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    environment     = "prod"
+    max_name_length = 63
+  }
+
+  assert {
+    condition     = length(output.resource_name) == 63
+    error_message = "A name exactly at the configured limit should be accepted."
+  }
+}
+
+run "rejects_name_over_configured_limit_at_plan_time" {
+  command = plan
+
+  variables {
+    project         = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    environment     = "prod"
+    max_name_length = 63
+  }
+
+  expect_failures = [random_string.suffix]
+}
+
+run "rejects_fractional_name_limit" {
+  command = plan
+
+  variables {
+    project         = "checkout-api"
+    max_name_length = 63.5
+  }
+
+  expect_failures = [var.max_name_length]
+}

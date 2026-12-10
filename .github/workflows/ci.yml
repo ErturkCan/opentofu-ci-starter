@@ -1,0 +1,47 @@
+name: OpenTofu CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Format, validate, and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TF_IN_AUTOMATION: "true"
+      TF_INPUT: "false"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install OpenTofu
+        uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+        with:
+          tofu_version: "1.13.11"
+          tofu_wrapper: false
+
+      - name: Check formatting
+        run: tofu fmt -check -recursive
+
+      - name: Initialize module
+        run: tofu init -backend=false -lockfile=readonly
+
+      - name: Validate module
+        run: tofu validate
+
+      - name: Run mock tests
+        run: tofu test
+
+      - name: Initialize and validate example
+        working-directory: examples/basic
+        run: |
+          tofu init -backend=false -lockfile=readonly
+          tofu validate

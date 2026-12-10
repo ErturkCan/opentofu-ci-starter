@@ -4,6 +4,10 @@
 
 A small OpenTofu module with a usage example, provider mocks, and a GitHub Actions workflow. The module generates a name such as `checkout-api-staging-abc123`. It only uses the Random provider, so it needs no cloud account or credentials.
 
+## Start a project
+
+Use [this template](https://github.com/ErturkCan/opentofu-ci-starter/generate) on GitHub to create your own copy. The module, example, lock files, tests, and CI workflow are included. Update the workflow badge at the top of your copy's README to point at your repository.
+
 ## Run locally
 
 Install [OpenTofu](https://opentofu.org/docs/intro/install/). CI uses OpenTofu 1.13.11.
@@ -31,4 +35,4 @@ Approve the apply when prompted. The output has the form `checkout-api-staging-x
 
 ## GitHub Actions
 
-CI checks formatting, validates the module and its example, and runs the mock tests on pull requests and pushes to `main`. Public repositories can run this workflow for free on standard GitHub-hosted runners.
+CI checks formatting, validates the module and its example, and runs the mock tests on pull requests and pushes to `main`. You can also run it from **Actions → OpenTofu CI → Run workflow** once the workflow is on your default branch. Public repositories can run this workflow for free on standard GitHub-hosted runners.

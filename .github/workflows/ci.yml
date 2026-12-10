@@ -41,8 +41,5 @@ jobs:
       - name: Run mock tests
         run: tofu test
 
-      - name: Initialize and validate example
-        working-directory: examples/basic
-        run: |
-          tofu init -backend=false -lockfile=readonly
-          tofu validate
+      - name: Validate and smoke-test example
+        run: bash scripts/smoke-example.sh

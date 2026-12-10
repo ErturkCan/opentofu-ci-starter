@@ -39,4 +39,4 @@ Set `max_name_length` for a target with a fixed limit. For example, use `max_nam
 
 ## GitHub Actions
 
-CI checks formatting, validates the module and its example, and runs the mock tests on pull requests and pushes to `main`. You can also run it from **Actions → OpenTofu CI → Run workflow** once the workflow is on your default branch. Public repositories can run this workflow for free on standard GitHub-hosted runners.
+CI checks formatting, validates the module and its example, and runs the mock tests on pull requests and pushes to `main`. It also applies the example with the real Random provider in a temporary workspace, verifies the generated name, and destroys the local resource. Run the same check on your current commit with `bash scripts/smoke-example.sh`. You can also run it from **Actions → OpenTofu CI → Run workflow** once the workflow is on your default branch. Public repositories can run this workflow for free on standard GitHub-hosted runners.

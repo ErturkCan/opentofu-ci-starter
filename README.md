@@ -9,6 +9,8 @@ A small OpenTofu module with a usage example, provider mocks, and a GitHub Actio
 Install [OpenTofu](https://opentofu.org/docs/intro/install/). CI uses OpenTofu 1.13.11.
 
 ```sh
+git clone https://github.com/ErturkCan/opentofu-ci-starter.git
+cd opentofu-ci-starter
 tofu fmt -check -recursive
 tofu init -backend=false -lockfile=readonly
 tofu validate
@@ -25,7 +27,7 @@ tofu -chdir=examples/basic apply
 tofu -chdir=examples/basic output -raw resource_name
 ```
 
-The example keeps its state locally. It creates no cloud resources.
+Approve the apply when prompted. The output has the form `checkout-api-staging-xxxxxx`, with a new six-character suffix on the first apply. The example creates no cloud resources and keeps its state locally. To remove the generated value from that state, run `tofu -chdir=examples/basic destroy` and approve the prompt.
 
 ## GitHub Actions
 
